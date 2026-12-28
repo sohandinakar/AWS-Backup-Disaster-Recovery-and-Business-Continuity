@@ -11,28 +11,6 @@
   <img src="https://img.shields.io/badge/Project-Hands--On%20Lab-purple" alt="Hands-on project">
 </p>
 
-**A hands-on project demonstrating data protection, backup automation, cross-Region recovery and application restoration on AWS.**
-
-</div>
-
----
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <h3>Primary Environment</h3>
-      <strong>Mumbai, India</strong><br>
-      <code>ap-south-1</code><br>
-      <sub>Application and primary AWS resources</sub>
-    </td>
-    <td align="center" width="50%">
-      <h3>Disaster Recovery Environment</h3>
-      <strong>Singapore</strong><br>
-      <code>ap-southeast-1</code><br>
-      <sub>Recovery infrastructure and replicated data</sub>
-    </td>
-  </tr>
-</table>
 
 ## 1. Project Overview
 
