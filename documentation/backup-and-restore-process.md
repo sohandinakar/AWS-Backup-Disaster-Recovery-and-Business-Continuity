@@ -1,8 +1,8 @@
-\# AWS Backup and Restore Process
+# AWS Backup and Restore Process
 
 
 
-\## Project Overview
+## 1. Project Overview
 
 
 
@@ -10,7 +10,7 @@ This document explains how AWS Backup is configured to protect resources in the 
 
 
 
-\## Backup Configuration
+## 2. Backup Configuration
 
 
 
@@ -30,7 +30,7 @@ This document explains how AWS Backup is configured to protect resources in the 
 
 
 
-\## Protected AWS Resources
+## 3. Protected AWS Resources
 
 
 
@@ -48,7 +48,7 @@ The backup plan protects these AWS services:
 
 
 
-\## Backup Vaults
+## 4. Backup Vaults
 
 
 
@@ -68,7 +68,7 @@ The backup plan protects these AWS services:
 
 
 
-\## Cross-Region Backup
+## 5. Cross-Region Backup
 
 
 
@@ -80,7 +80,7 @@ This provides an additional copy of backup data in a separate AWS Region.
 
 
 
-\## Restore Process
+## 6. Restore Process
 
 
 
@@ -102,7 +102,7 @@ The restore process includes:
 
 
 
-\## Conclusion
+## 7. Conclusion
 
 
 
