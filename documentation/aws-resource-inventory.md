@@ -1,8 +1,8 @@
-\# AWS Resource Inventory
+# AWS Resource Inventory
 
 
 
-\## Project Overview
+## 1. Project Overview
 
 
 
@@ -10,7 +10,7 @@ This document contains the main AWS resources created for the Multi-Region Backu
 
 
 
-\## 1. Mumbai Region - Primary
+## 2. Mumbai Region - Primary
 
 
 
@@ -52,7 +52,7 @@ This document contains the main AWS resources created for the Multi-Region Backu
 
 
 
-\## 2. Singapore Region - Disaster Recovery
+## 3. Singapore Region - Disaster Recovery
 
 
 
@@ -88,7 +88,7 @@ This document contains the main AWS resources created for the Multi-Region Backu
 
 
 
-\## 3. Project Network Configuration
+## 4. Project Network Configuration
 
 
 
@@ -120,7 +120,7 @@ This document contains the main AWS resources created for the Multi-Region Backu
 
 
 
-\## 4. Project Summary
+## 5. Project Summary
 
 
 
