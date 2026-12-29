@@ -56,53 +56,57 @@ The solution follows a primary-to-disaster-recovery architecture.
 ### Mermaid Architecture Diagram
 
 ```mermaid
-flowchart TB
-    subgraph Mumbai["Mumbai Region - Primary (ap-south-1)"]
-        direction TB
-        VPC1["Mumbai VPC"]
-        EC2A["EC2 Instances"]
-        EBS1["EBS Volumes"]
-        EFS1["Amazon EFS"]
-        S31["Amazon S3"]
-        RDS1["Amazon RDS MySQL"]
-
-        BACKUP["AWS Backup"]
-        VAULT1["Mumbai Backup Vault"]
-        SNS["Amazon SNS Notifications"]
-
-        VPC1 --> EC2A
-        EC2A --> EBS1
-        EC2A --> EFS1
-
-        EC2A --> BACKUP
-        EBS1 --> BACKUP
-        EFS1 --> BACKUP
-        RDS1 --> BACKUP
-
-        BACKUP --> VAULT1
-        BACKUP --> SNS
+flowchart LR
+  subgraph SIN["DR Region - Singapore (ap-southeast-1) | VPC 10.1.0.0/16"]
+    direction TB
+    subgraph AZ1["Private Subnet 1 - 10.1.11.0/24"]
+      EC2R1["Recovered EC2<br/>Singapore-BCDR-EC2"]
     end
-
-    subgraph Singapore["Singapore Region - Disaster Recovery (ap-southeast-1)"]
-        direction TB
-        VPC2["Singapore VPC"]
-        EC2B["DR EC2 Instances"]
-        EBS2["Restored EBS Volume"]
-        EFS2["DR EFS"]
-        S32["Amazon S3"]
-        RDS2["Restored RDS MySQL"]
-        VAULT2["Singapore DR Backup Vault"]
-
-        VPC2 --> EC2B
-        EC2B --> EBS2
-        EC2B --> EFS2
+    subgraph AZ2["Private Subnet 2 - 10.1.12.0/24"]
+      EC2R2["Recovered EC2<br/>Singapore-BCDR-EC2-02"]
     end
+    AMI["Copied EC2 AMI"]
+    EBSR[("Restored EBS<br/>Singapore-BCDR-Restored-Data-Volume")]
+    EFSR[("DR EFS<br/>Singapore-BCDR-DR-EFS")]
+    RDSR[("Restored RDS MySQL<br/>BCDR-Singapore-Restore-MySQL")]
+    S3S[("S3 Bucket<br/>sohan-bcdr-singapore-2026")]
+    SVAULT[("Singapore-BCDR-DR-Vault")]
+    AMI --> EC2R1
+    EC2R1 --- EFSR
+    EC2R2 --- EFSR
+  end
 
-    VAULT1 -->|"Cross-Region Backup Copy"| VAULT2
-    VAULT2 -->|"Restore Recovery Points"| EC2B
-    VAULT2 -->|"Restore"| EBS2
-    VAULT2 -->|"Restore"| EFS2
-    VAULT2 -->|"Restore"| RDS2
+  subgraph MUM["Primary Region - Mumbai (ap-south-1) | VPC 10.0.0.0/16"]
+    direction TB
+    subgraph AZ3["Availability Zone 1"]
+      EC2A["EC2 Instance<br/>BCDR-Mumbai-EC2"]
+    end
+    subgraph AZ4["Availability Zone 2"]
+      EC2B["EC2 Instance<br/>BCDR-Mumbai-EC2-02"]
+    end
+    EBS[("EBS Volume<br/>Mumbai-BCDR-Data-Volume")]
+    EFS[("Amazon EFS<br/>Mumbai-BCDR-Shared-EFS")]
+    RDS[("RDS MySQL<br/>BCDR-Mumbai-MySQL")]
+    S3M[("S3 Bucket<br/>sohan-bcdr-mumbai-2026")]
+    DLM["Data Lifecycle Manager<br/>Daily EBS Snapshots"]
+    BK[("AWS Backup<br/>Mumbai-BCDR-Backup-Vault")]
+    SNS["Amazon SNS<br/>BCDR-Mumbai-Alerts"]
+    EC2A --- EFS
+    EC2B --- EFS
+    EC2A --> EBS
+    EBS --> DLM
+    EC2A --> BK
+    EBS --> BK
+    EFS --> BK
+    RDS --> BK
+    BK --> SNS
+  end
+
+  BK -- "Cross-Region Copy Job" --> SVAULT
+  EBS -- "Snapshot Copy + Restore" --> EBSR
+  RDS -- "Snapshot Copy + Restore" --> RDSR
+  EC2A -- "AMI Copy" --> AMI
+  S3M -- "Cross-Region Replication" --> S3S
 ```
 
 ## 3. AWS Services and Technologies
