@@ -1,31 +1,17 @@
+```bash
 #!/bin/bash
 
-# EC2 Instance Status Check
-# Primary Region: Mumbai
-# DR Region: Singapore
+# Check EC2 instances in Mumbai and Singapore
 
-PRIMARY_REGION="ap-south-1"
-DR_REGION="ap-southeast-1"
-
-echo "======================================"
-echo " EC2 Instance Status Check"
-echo "======================================"
-
-echo ""
 echo "Checking Mumbai EC2 Instances..."
-
 aws ec2 describe-instances \
-    --region "$PRIMARY_REGION" \
-    --query 'Reservations[*].Instances[*].[InstanceId,Tags[?Key==`Name`]|[0].Value,State.Name,InstanceType]' \
+    --region ap-south-1 \
+    --query 'Reservations[*].Instances[*].[InstanceId,State.Name]' \
     --output table
 
-echo ""
 echo "Checking Singapore EC2 Instances..."
-
 aws ec2 describe-instances \
-    --region "$DR_REGION" \
-    --query 'Reservations[*].Instances[*].[InstanceId,Tags[?Key==`Name`]|[0].Value,State.Name,InstanceType]' \
+    --region ap-southeast-1 \
+    --query 'Reservations[*].Instances[*].[InstanceId,State.Name]' \
     --output table
-
-echo ""
-echo "EC2 status check completed."
+```

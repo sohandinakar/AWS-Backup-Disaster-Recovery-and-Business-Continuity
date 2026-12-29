@@ -1,50 +1,27 @@
+```bash
 #!/bin/bash
 
-# AWS Backup Validation
-# Primary Region: Mumbai
-# DR Region: Singapore
+# Check AWS Backup in Mumbai and Singapore
 
-PRIMARY_REGION="ap-south-1"
-DR_REGION="ap-southeast-1"
-
-PRIMARY_VAULT="Mumbai-BCDR-Backup-Vault"
-DR_VAULT="Singapore-BCDR-DR-Vault"
-
-echo "======================================"
-echo " AWS Backup Validation"
-echo "======================================"
-
-echo ""
 echo "Checking Mumbai Backup Vault..."
-
 aws backup describe-backup-vault \
-    --backup-vault-name "$PRIMARY_VAULT" \
-    --region "$PRIMARY_REGION"
+    --backup-vault-name Mumbai-BCDR-Backup-Vault \
+    --region ap-south-1
 
-echo ""
-echo "Checking Singapore DR Backup Vault..."
-
+echo "Checking Singapore Backup Vault..."
 aws backup describe-backup-vault \
-    --backup-vault-name "$DR_VAULT" \
-    --region "$DR_REGION"
+    --backup-vault-name Singapore-BCDR-DR-Vault \
+    --region ap-southeast-1
 
-echo ""
 echo "Checking Mumbai Recovery Points..."
-
 aws backup list-recovery-points-by-backup-vault \
-    --backup-vault-name "$PRIMARY_VAULT" \
-    --region "$PRIMARY_REGION" \
-    --query 'RecoveryPoints[*].[ResourceType,Status,CreationDate]' \
+    --backup-vault-name Mumbai-BCDR-Backup-Vault \
+    --region ap-south-1 \
     --output table
 
-echo ""
 echo "Checking Singapore Recovery Points..."
-
 aws backup list-recovery-points-by-backup-vault \
-    --backup-vault-name "$DR_VAULT" \
-    --region "$DR_REGION" \
-    --query 'RecoveryPoints[*].[ResourceType,Status,CreationDate]' \
+    --backup-vault-name Singapore-BCDR-DR-Vault \
+    --region ap-southeast-1 \
     --output table
-
-echo ""
-echo "Backup validation completed."
+```
