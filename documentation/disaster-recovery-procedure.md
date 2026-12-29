@@ -1,8 +1,8 @@
-\# Disaster Recovery Procedure
+# Disaster Recovery Procedure
 
 
 
-\## Project Overview
+## 1. Project Overview
 
 
 
@@ -10,7 +10,7 @@ This document explains how to recover AWS resources when the primary Mumbai Regi
 
 
 
-\## AWS Regions
+## 2. AWS Regions
 
 
 
@@ -20,7 +20,7 @@ This document explains how to recover AWS resources when the primary Mumbai Regi
 
 
 
-\## Disaster Recovery Resources
+## 3. Disaster Recovery Resources
 
 
 
@@ -42,7 +42,7 @@ The Singapore Region contains the following recovery resources:
 
 
 
-\## Recovery Steps
+## 4. Recovery Steps
 
 
 
@@ -62,7 +62,7 @@ The Singapore Region contains the following recovery resources:
 
 
 
-\## Recovery Validation
+## 5. Recovery Validation
 
 
 
@@ -80,7 +80,7 @@ The project includes recovery activities for:
 
 
 
-\## Conclusion
+## 6. Conclusion
 
 
 
