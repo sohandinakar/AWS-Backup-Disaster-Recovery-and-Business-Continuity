@@ -2,29 +2,29 @@
 
 
 
-\## 1. Overview
+\## Project Overview
 
 
 
-This document explains the disaster recovery process for the AWS project.
+This document explains how to recover AWS resources when the primary Mumbai Region becomes unavailable.
 
 
 
-\## 2. AWS Regions
+\## AWS Regions
 
 
 
-\- Primary Region: Mumbai (ap-south-1)
+\- Primary Region: Mumbai (`ap-south-1`)
 
-\- DR Region: Singapore (ap-southeast-1)
-
-
-
-\## 3. Disaster Recovery Resources
+\- Disaster Recovery Region: Singapore (`ap-southeast-1`)
 
 
 
-The Singapore DR environment includes:
+\## Disaster Recovery Resources
+
+
+
+The Singapore Region contains the following recovery resources:
 
 
 
@@ -32,9 +32,9 @@ The Singapore DR environment includes:
 
 \- Restored EBS Volume
 
-\- DR EFS
+\- Amazon EFS
 
-\- Restored RDS MySQL
+\- Restored RDS MySQL Database
 
 \- S3 Bucket
 
@@ -42,45 +42,47 @@ The Singapore DR environment includes:
 
 
 
-\## 4. Recovery Procedure
+\## Recovery Steps
 
 
 
-1\. Check the availability of the Mumbai primary resources.
+1\. Check the status of the primary AWS resources in Mumbai.
 
-2\. Verify recovery points in the Singapore DR Backup Vault.
+2\. Open the Singapore DR Backup Vault.
 
-3\. Select the required recovery point.
+3\. Check the available recovery points.
 
-4\. Restore the required AWS resource in Singapore.
+4\. Select the required recovery point.
 
-5\. Verify the restored resource.
+5\. Restore the required AWS resource in Singapore.
 
-6\. Check application and data availability.
+6\. Verify the restored resource.
 
-
-
-\## 5. Recovery Validation
+7\. Check whether the recovered resources are working correctly.
 
 
 
-The project includes recovery validation for:
+\## Recovery Validation
 
 
 
-\- EC2 instances
-
-\- EBS volumes
-
-\- EFS file system
-
-\- RDS MySQL database
+The project includes recovery activities for:
 
 
 
-\## 6. Result
+\- EC2 instance recovery
+
+\- EBS volume restoration
+
+\- EFS data recovery
+
+\- RDS database restoration
 
 
 
-The disaster recovery environment in Singapore provides a separate recovery location for the primary Mumbai environment.
+\## Conclusion
+
+
+
+This project demonstrates how AWS Backup and disaster recovery resources can help recover important business data and services in a separate AWS Region.
 

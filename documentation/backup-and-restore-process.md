@@ -2,39 +2,39 @@
 
 
 
-\## 1. Overview
+\## Project Overview
 
 
 
-This document explains the backup and restore process implemented in the AWS Disaster Recovery project.
+This document explains how AWS Backup is configured to protect resources in the Mumbai Region and copy recovery points to Singapore.
 
 
 
-\## 2. Backup Configuration
+\## Backup Configuration
 
 
 
 \- Backup Service: AWS Backup
 
-\- Backup Plan: Mumbai-BCDR-Backup-Plan
+\- Backup Plan: `Mumbai-BCDR-Backup-Plan`
 
-\- Backup Rule: Daily-BCDR-Backup-Rule
+\- Backup Rule: `Daily-BCDR-Backup-Rule`
 
 \- Backup Frequency: Daily
 
 \- Retention Period: 7 Days
 
-\- Primary Region: Mumbai (ap-south-1)
+\- Primary Region: Mumbai
 
-\- DR Region: Singapore (ap-southeast-1)
-
-
-
-\## 3. Protected Resources
+\- DR Region: Singapore
 
 
 
-The backup plan protects the following resources:
+\## Protected AWS Resources
+
+
+
+The backup plan protects these AWS services:
 
 
 
@@ -48,55 +48,63 @@ The backup plan protects the following resources:
 
 
 
-\## 4. Backup Vaults
+\## Backup Vaults
 
 
 
-\*\*Mumbai (Primary):\*\*
-
-\- Mumbai-BCDR-Backup-Vault
+\*\*Mumbai Primary Backup Vault\*\*
 
 
 
-\*\*Singapore (Disaster Recovery):\*\*
-
-\- Singapore-BCDR-DR-Vault
+`Mumbai-BCDR-Backup-Vault`
 
 
 
-\## 5. Cross-Region Backup
+\*\*Singapore DR Backup Vault\*\*
 
 
 
-AWS Backup copies recovery points from the Mumbai Backup Vault to the Singapore DR Vault using a Cross-Region Copy Job.
+`Singapore-BCDR-DR-Vault`
 
 
 
-\## 6. Restore Process
+\## Cross-Region Backup
 
 
 
-Recovery points stored in Singapore can be used to restore protected resources during a disaster.
+AWS Backup copies recovery points from the Mumbai Backup Vault to the Singapore DR Backup Vault.
 
 
 
-The recovery process includes:
+This provides an additional copy of backup data in a separate AWS Region.
 
 
 
-\- EC2 instance recovery
-
-\- EBS volume restoration
-
-\- EFS data recovery
-
-\- RDS database restoration
+\## Restore Process
 
 
 
-\## 7. Result
+The recovery points in Singapore can be used to restore protected resources.
 
 
 
-The project demonstrates automated backups, cross-region backup copies and recovery of AWS resources in a separate region.
+The restore process includes:
+
+
+
+\- Restoring EC2 instances
+
+\- Restoring EBS volumes
+
+\- Recovering EFS data
+
+\- Restoring RDS MySQL databases
+
+
+
+\## Conclusion
+
+
+
+AWS Backup helps protect important resources through scheduled backups, backup retention and cross-region backup copies.
 
