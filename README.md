@@ -360,7 +360,16 @@ Important resources to review:
 
 Before deleting backup resources, verify that required recovery points and project evidence have been retained.
 
-## 12. Repository Structure
+## 12. Project Documentation
+
+The following documents provide details about the AWS resources, backup configuration, disaster recovery procedures, and monitoring setup.
+
+1. [AWS Resource Inventory](documentation/aws-resource-inventory.md)
+2. [AWS Backup and Restore Process](documentation/backup-and-restore-process.md)
+3. [Disaster Recovery Procedure](documentation/disaster-recovery-procedure.md)
+4. [AWS Backup Monitoring and Alerting](documentation/monitoring-and-alerting.md)
+
+## 13. Repository Structure
 
 ```text
 AWS-Backup-Disaster-Recovery/
@@ -369,6 +378,9 @@ AWS-Backup-Disaster-Recovery/
 │   └── AWS-Multi-Region-Backup-Architecture.png
 │
 ├── documentation/
+│   ├── aws-resource-inventory.md
+│   ├── backup-and-restore-process.md
+│   ├── disaster-recovery-procedure.md
 │   └── monitoring-and-alerting.md
 │
 ├── screenshots/
@@ -376,11 +388,14 @@ AWS-Backup-Disaster-Recovery/
 │   └── Singapore/
 │
 ├── scripts/
+│   ├── backup-validation.sh
+│   ├── ec2-status-check.sh
+│   └── ebs-volume-setup.sh
 │
 └── README.md
 ```
 
-## 13. Author
+## 14. Author
 
 **Sohan Dinakar** - AWS Cloud & DevOps Engineer | Pune, India
 
